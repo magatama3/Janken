@@ -46,12 +46,22 @@ def uranai_play():
         result = 1
         message = "入力不備で占えませんでした"
 
+    # 占い結果からラッキーアイテムを決定
+    lucky_items = {
+        5: "バーチャルボーイ",
+        4: "ゲームボーイミクロ",
+        3: "ニンテンドー2DS",
+        2: "Wii U",
+        1: "ゲームボーイライト"
+    }
+
     return render_template(
         'uranai_play.html',
         name=name,
         birthday=birthday,
         result=result,
-        message=message
+        message=message,
+        lucky_item=lucky_items[result]
     )
 
 @app.route('/janken/play', methods=["POST"])
