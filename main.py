@@ -25,9 +25,20 @@ def janken_play():
     # <input type="radio" id="hand_scissor" value="scissor" name="hand">
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
+    is_settai = request.form.get("is_settai")
 
     # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    if is_settai:
+        if not hand:
+            hand = "rock"
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        else:
+            cpu = "rock"
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
     if hand == cpu:
