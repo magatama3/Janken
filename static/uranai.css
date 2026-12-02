@@ -1,0 +1,32 @@
+/* 占い画面の装飾 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f3e8ff;
+    font-family: sans-serif;
+}
+
+main,
+body > h1,
+body > form,
+body > p,
+body > a {
+    text-align: center;
+}
+
+body > form,
+body > p,
+body > a {
+    background: white;
+    padding: 1rem 2rem;
+}
+
+form {
+    border-radius: 1rem;
+}
+
+button {
+    padding: 0.5rem 2rem;
+}
