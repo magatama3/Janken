@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime
 import random
 
 app = Flask(__name__)
@@ -15,11 +16,43 @@ def janken():
 
 @app.route('/uranai')
 def uranai():
+    # 3. 占いアプリの入力フォーム
     return render_template('uranai_form.html')
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    return render_template('uranai_play.html')
+    # 4. 占いデータ送信先と占い結果表示画面
+    name = request.form.get("name", "").strip()
+    birthday = request.form.get("birthday", "")
+
+    # 入力された生年月日と名前から占い結果を計算
+    messages = {
+        5: "最高の一日になります！何事もうまくいくでしょう。",
+        4: "良いことがありそうです。積極的に行動しましょう。",
+        3: "平穏な一日です。いつも通りのペースを大切に。",
+        2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+        1: "今日は無理をせず、ゆっくり休むのが吉です。"
+    }
+
+    try:
+        birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+        result = [5, 1, 3, 2, 4][(abs(today_int - birth_int) * len(name)) % 5]
+        message = messages[result]
+        if not name:
+            raise ValueError
+    except ValueError:
+        result = 1
+        message = "入力不備で占えませんでした"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday,
+        result=result,
+        message=message
+    )
 
 @app.route('/janken/play', methods=["POST"])
 def janken_play():
