@@ -13,6 +13,14 @@ def janken():
     # 2. じゃんけんアプリの入力フォーム
     return render_template('janken_form.html')
 
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    return render_template('uranai_play.html')
+
 @app.route('/janken/play', methods=["POST"])
 def janken_play():
     # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
